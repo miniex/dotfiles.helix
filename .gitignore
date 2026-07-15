@@ -1,0 +1,12 @@
+# install.sh / manual backups
+*.backup.*
+
+# user-local overrides (kept out of git so personal tweaks don't conflict)
+languages.local.toml
+themes/*.local.toml
+
+# helix writes these into the config dir if you point HELIX_RUNTIME at it
+runtime/
+
+# helix -v logs
+helix.log

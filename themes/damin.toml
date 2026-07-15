@@ -1,0 +1,203 @@
+# damin — helix theme. Palette: #98ABCC (blue) · #E890B0 (pink), transparent background.
+# https://github.com/miniex/dotfiles.helix
+#
+# catppuccin mocha with the damin collapse — the same color_overrides
+# dotfiles.nvim applies, so nvim and helix highlight identically:
+#
+#   blue · sapphire · sky · teal        → #98ABCC   (cool)
+#   pink · flamingo · mauve · rosewater → #E890B0   (warm)
+#
+# Every other mocha tone is left alone, so syntax still separates by hue —
+# yellow types, green strings, peach constants, red builtins, maroon params.
+# The collapse only spends the two damin accents.
+
+# Syntax highlighting
+# -------------------
+"attribute" = "yellow"
+
+"type" = "yellow"
+"type.enum.variant" = "blue" # teal
+
+"constructor" = "blue" # sapphire
+
+"constant" = "peach"
+"constant.character" = "blue" # teal
+"constant.character.escape" = "pink"
+
+"string" = "green"
+"string.regexp" = "pink"
+"string.special" = "blue"
+"string.special.symbol" = "red"
+
+"comment" = { fg = "overlay2", modifiers = ["italic"] }
+
+"variable" = "text"
+"variable.parameter" = { fg = "maroon", modifiers = ["italic"] }
+"variable.builtin" = "red"
+"variable.other.member" = "blue"
+
+"label" = "blue" # sapphire — used for lifetimes
+
+"punctuation" = "overlay2"
+"punctuation.special" = "blue" # sky
+
+"keyword" = "pink" # mauve
+"keyword.control.conditional" = { fg = "pink", modifiers = ["italic"] }
+
+"operator" = "blue" # sky
+
+"function" = "blue"
+"function.macro" = "pink" # mauve
+
+"tag" = "blue"
+
+"namespace" = { fg = "yellow", modifiers = ["italic"] }
+
+"special" = "blue" # fuzzy highlight
+
+"markup.heading.1" = "red"
+"markup.heading.2" = "peach"
+"markup.heading.3" = "yellow"
+"markup.heading.4" = "green"
+"markup.heading.5" = "blue" # sapphire
+"markup.heading.6" = "lavender"
+"markup.list" = "blue" # teal
+"markup.list.unchecked" = "overlay2"
+"markup.list.checked" = "green"
+"markup.bold" = { fg = "red", modifiers = ["bold"] }
+"markup.italic" = { fg = "red", modifiers = ["italic"] }
+"markup.link.url" = { fg = "blue", modifiers = ["italic", "underlined"] }
+"markup.link.text" = "lavender"
+"markup.link.label" = "blue" # sapphire
+"markup.raw" = "green"
+"markup.quote" = "pink"
+
+# Mint adds, rose deletes, pink changes — mirrors dotfiles.nvim's GitSigns overrides.
+"diff.plus" = "git_add"
+"diff.minus" = "git_delete"
+"diff.delta" = "pink"
+
+# User Interface
+# --------------
+# Transparent throughout: bg is omitted everywhere so the terminal shows through.
+# The only painted backgrounds are the ones that *mark* something — cursor,
+# selection, menu selection, cursorline.
+"ui.background" = { fg = "text" }
+"ui.background.separator" = { fg = "surface1" }
+
+"ui.linenr" = { fg = "surface1" }
+"ui.linenr.selected" = { fg = "pink" } # current line — pink reads as "active" across tmux + btop
+
+# Statusline carries the mode in fg only — no filled blocks, matching the
+# text-on-transparent lualine theme. Needs `color-modes = true` in config.toml.
+"ui.statusline" = { fg = "overlay2" }
+"ui.statusline.inactive" = { fg = "overlay0" }
+"ui.statusline.normal" = { fg = "blue", modifiers = ["bold"] } # resting → cool
+"ui.statusline.insert" = { fg = "pink", modifiers = ["bold"] } # typing → warm
+"ui.statusline.select" = { fg = "pink", modifiers = ["bold"] }
+
+"ui.popup" = { fg = "text" }
+"ui.popup.info" = { fg = "overlay2" }
+"ui.window" = { fg = "pink" } # splits + popup borders — nvim WinSeparator / FloatBorder
+"ui.help" = { fg = "text" }
+
+"ui.bufferline" = { fg = "dim_blue" }
+"ui.bufferline.active" = { fg = "pink", modifiers = ["bold"], underline = { color = "pink", style = "line" } }
+
+"ui.text" = "text"
+"ui.text.focus" = { fg = "pink", modifiers = ["bold"] } # no bg to fill — pink carries focus
+"ui.text.inactive" = { fg = "overlay1" }
+"ui.text.directory" = { fg = "blue" }
+"ui.text.info" = { fg = "text" }
+
+"ui.picker.header" = { fg = "overlay1" }
+"ui.picker.header.column" = { fg = "overlay1" }
+"ui.picker.header.column.active" = { fg = "pink", modifiers = ["bold"] }
+
+"ui.virtual" = "overlay0"
+"ui.virtual.ruler" = { bg = "cursorline" }
+"ui.virtual.indent-guide" = { fg = "indent" }
+"ui.virtual.whitespace" = { fg = "surface1" }
+"ui.virtual.wrap" = { fg = "surface2" }
+"ui.virtual.inlay-hint" = { fg = "overlay0", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "pink", modifiers = ["bold"] }
+
+# Helix selects constantly, so selection stays a neutral wash — pink here would
+# never turn off. Primary lifts one step to separate it from the rest.
+"ui.selection" = { bg = "surface1" }
+"ui.selection.primary" = { bg = "surface2" }
+
+# The cursor rides the same arc btop uses for load: cool when resting, warm when
+# active. Secondary (multi-)cursors take the dim end of each family.
+"ui.cursor" = { fg = "base", bg = "dim_blue" }
+"ui.cursor.primary" = { fg = "base", bg = "blue" }
+"ui.cursor.match" = { fg = "mid", modifiers = ["bold"] } # the blue→pink midpoint
+
+"ui.cursor.primary.normal" = { fg = "base", bg = "blue" }
+"ui.cursor.primary.insert" = { fg = "base", bg = "pink" }
+"ui.cursor.primary.select" = { fg = "base", bg = "pink" }
+
+"ui.cursor.normal" = { fg = "base", bg = "dim_blue" }
+"ui.cursor.insert" = { fg = "base", bg = "dim_pink" }
+"ui.cursor.select" = { fg = "base", bg = "dim_pink" }
+
+"ui.cursorline.primary" = { bg = "cursorline" }
+"ui.cursorline.secondary" = { bg = "cursorline" }
+
+"ui.highlight" = { bg = "surface1", modifiers = ["bold"] }
+"ui.highlight.frameline" = { bg = "dim_pink" }
+
+"ui.menu" = { fg = "overlay2" }
+"ui.menu.selected" = { fg = "base", bg = "pink", modifiers = ["bold"] } # tmux menu-selected-style
+"ui.menu.scroll" = { fg = "dim_blue" }
+
+"ui.debug" = { fg = "dim_pink" }
+"ui.debug.breakpoint" = { fg = "pink" }
+"ui.debug.active" = { fg = "mid" }
+
+# Diagnostics — pink warns, blue informs. No red/yellow: severity drifts by hue,
+# the same rule btop's gradient follows, and dotfiles.nvim maps the signs the
+# same way. Error and warning share pink, so the underline style separates them.
+"diagnostic.error" = { underline = { color = "pink", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "pink", style = "dotted" } }
+"diagnostic.info" = { underline = { color = "blue", style = "dotted" } }
+"diagnostic.hint" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+error = "pink"
+warning = "pink"
+info = "blue"
+hint = "blue"
+
+[palette]
+# damin brand — single source: dotfiles.nvim lua/config/palette.lua
+blue = "#98ABCC"     # cool
+pink = "#E890B0"     # warm
+mid = "#C09DBE"      # blue→pink midpoint
+dim_blue = "#6E7A95" # inactive tabs, secondary cursor (nvim bufferline_dim)
+dim_pink = "#A3677D" # dim warm end (btop used_start)
+indent = "#6a5260"   # indent guide (nvim snacks)
+
+git_add = "#A8DBB6"    # mint
+git_delete = "#D8788C" # rose
+
+# Ink on accent backgrounds. #1e1e1e is damin's neutral dark — the value tmux
+# and btop already use for text on pink, and what the terminal bg is set to.
+base = "#1e1e1e"
+cursorline = "#2a2a2a" # btop meter_bg
+
+# mocha tones the collapse leaves alone
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+lavender = "#b4befe"
+
+text = "#cdd6f4"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"

@@ -1,0 +1,41 @@
+# miniex/dotfiles.helix — helix config. Palette lives in themes/damin.toml.
+# https://github.com/miniex/dotfiles.helix
+#
+# Editor settings mirror dotfiles.nvim's lua/config/options.lua where helix has
+# an equivalent, so the two editors feel the same.
+
+theme = "damin"
+
+[editor]
+line-number = "relative" # nvim: number + relativenumber
+scrolloff = 10           # nvim: scrolloff = 10
+mouse = true             # nvim: mouse = "a"
+cursorline = false       # damin is transparent — a filled line would paint over the terminal bg
+bufferline = "multiple"
+color-modes = true  # required — this is what routes the mode through ui.statusline.{normal,insert,select}
+true-color = true   # tmux reports tmux-256color; the damin accents need full 24-bit
+undercurl = true    # error and warning are both pink, so curl vs dotted is what separates them
+popup-border = "all" # picks up ui.window pink — nvim's winborder, tmux's popup-border-style
+
+[editor.soft-wrap]
+enable = true # nvim: wrap = true
+
+# Block in every mode on purpose. helix only paints the cursor itself for
+# "block" — "bar" and "underline" hand it to the terminal, which draws it in the
+# terminal's own cursor color and drops the theme's ui.cursor.primary.* entirely.
+# Block keeps the mode on the blue→pink arc; the shape would cost us the color.
+[editor.cursor-shape]
+normal = "block"
+insert = "block"
+select = "block"
+
+[editor.indent-guides]
+render = true
+character = "│"
+
+# ✿ resting, ✎ selecting — the glyph map lualine uses for the mode, lowercased
+# the same way. The color comes from the theme's ui.statusline.* entries.
+[editor.statusline.mode]
+normal = "✿ nor"
+insert = "✿ ins"
+select = "✎ sel"
